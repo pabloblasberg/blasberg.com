@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pablo Blasberg · Ilustración e infografía</title>
+<meta name="description" content="Pablo Blasberg, comunicador visual con más de 30 años de trayectoria: ilustración editorial para Forbes y Télam, infografía, caricatura y dirección de arte.">
+<meta name="claude:search" content="Sitio de portfolio personal de un ilustrador e infografista: grilla pareja de miniaturas recortadas al mismo formato, filtros por tipo de trabajo (Forbes, infografía, ilustración editorial, caricatura) y visor a pantalla completa con la imagen entera. Incluye perfil, publicaciones, CV descargable y contacto. También llamado sitio web, book, muestrario o carpeta de trabajos.">
+<meta property="og:title" content="Pablo Blasberg · Ilustración e infografía">
+<meta property="og:description" content="Ilustración editorial, infografía y caricatura. Más de 30 años convirtiendo ideas complejas en imágenes claras.">
+<meta property="og:image" content="img/t/f49.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* Same system as /publicaciones: white ground, black ink, one signal red, Archivo.
+   Grid: every preview the same 3:2 crop, same caption height, so the wall reads perfectly even. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6a6a6a;--rule:#e2e2e2;--red:#e4002b;--panel:#f4f4f4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,18px)}
+a{color:inherit}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.brand{font:800 19px/1 Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--red)}
+.nav{display:flex;gap:clamp(14px,2.4vw,30px);font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+@media (max-width:640px){.nav a.opt{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(36px,5vw,64px)}.hero::before{content:"";display:block;border-top:10px solid var(--ink);margin-top:calc(-1 * clamp(40px,7vw,96px));margin-bottom:clamp(40px,7vw,96px)}
+.kicker{font-weight:600;font-size:15px;color:var(--red);margin:0 0 14px;letter-spacing:.01em}
+h1{font:800 clamp(40px,6.2vw,80px)/.98 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0;max-width:14ch;text-wrap:balance}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,64px);align-items:end}
+@media (max-width:980px){.hgrid{grid-template-columns:1fr}.hfig{display:none}}
+.hfig{margin:0}.hfig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+.hfig figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+.lead{max-width:60ch;margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);color:#333}
+.lead strong{font-weight:600;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:2px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.clients{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,5vw,56px);padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.clients span:first-child{color:var(--ink);font-weight:600}
+
+/* work */
+.sechead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;border-top:2px solid var(--ink);padding-top:16px;margin-top:clamp(20px,3vw,40px)}
+h2{font:800 clamp(28px,3.6vw,42px)/1 Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid var(--rule);background:#fff;color:var(--ink);font:500 14px/1 Archivo,system-ui,sans-serif;height:36px;padding:0 15px;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip i{font-style:normal;color:var(--mute);margin-left:6px;font-size:12px}
+.chip[aria-pressed=true] i{color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) clamp(14px,2vw,28px);padding:clamp(24px,3vw,36px) 0 clamp(56px,8vw,110px)}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.grid{gap:18px 12px}}
+.card{all:unset;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.thumb{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--panel)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s;opacity:0}
+.thumb img.ok{opacity:1}
+.card:hover .thumb img{transform:scale(1.04)}
+.thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+.cap{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:14px;line-height:1.35}
+.cap b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap span{color:var(--mute);white-space:nowrap;flex:none}
+@media (max-width:620px){.cap{flex-direction:column;gap:2px;font-size:13px}.cap b{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}}
+.card.hide{display:none}
+
+/* publications teaser */
+.pubs{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(28px,4vw,48px) 0 clamp(56px,8vw,110px)}
+@media (max-width:820px){.pubs{grid-template-columns:1fr}}
+.pubs p{margin:0 0 20px;max-width:52ch;color:#333}
+.fan{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px);text-decoration:none}
+.fan img{aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%;box-shadow:0 1px 0 var(--rule),0 18px 40px -22px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fan:hover img:nth-child(1){transform:translateY(-6px) rotate(-1.5deg)}
+.fan:hover img:nth-child(2){transform:translateY(-10px)}
+.fan:hover img:nth-child(3){transform:translateY(-6px) rotate(1.5deg)}
+
+/* profile */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,48px) 0 clamp(56px,8vw,110px)}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+.about .txt p{margin:0 0 16px;color:#333;max-width:58ch}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.facts li{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.facts b{font:800 26px/1 Archivo,system-ui,sans-serif;font-stretch:112%;color:var(--red)}
+.facts small{display:block;color:var(--mute);font-size:13px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;margin-top:clamp(10px,2vw,20px)}
+.contact .wrap{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,6vw,72px)}
+.contact h2{font-size:clamp(34px,5.6vw,72px);max-width:16ch}
+.contact .rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(32px,5vw,56px);border-top:1px solid #333;padding-top:22px}
+@media (max-width:820px){.contact .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contact .rows small{display:block;color:#8d8d8d;font-size:13px;margin-bottom:4px}
+.contact .rows a{text-decoration:none;font-weight:500;word-break:break-word;border-bottom:1px solid #555;transition:border-color .2s,color .2s}
+.contact .rows a:hover{color:#fff;border-color:var(--red)}
+.foot{margin-top:clamp(40px,6vw,72px);font-size:13px;color:#7a7a7a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* viewer */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(12,12,12,.97);display:none;flex-direction:column;color:#fff}
+.lb.on{display:flex}
+.lb .top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;padding:0 max(3vw,14px);flex:none}
+.lb .ttl{font-size:15px;line-height:1.3;overflow:hidden}
+.lb .ttl b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .ttl span{color:#9a9a9a;font-size:13px}
+.lb .ctl{display:flex;gap:6px;flex:none}
+.ib{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid #333;color:#fff;transition:background .2s,border-color .2s}
+.ib:hover{background:#222;border-color:#555}
+.ib:focus-visible{outline:2px solid var(--red)}
+.ib svg{width:20px;height:20px}
+.stage{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 max(3vw,12px) 24px;overscroll-behavior:contain}
+.stage img{margin:auto;max-height:calc(100vh - 100px);max-width:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.stage img.ok{opacity:1}
+.stage.tall img{max-height:none;width:min(100%,980px)}
+.cnt{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:#888;background:rgba(12,12,12,.8);padding:4px 10px}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top">Pablo Blasberg<b>.</b></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#trabajo">Trabajo</a>
+    <a class="opt" href="#publicaciones">Publicaciones</a>
+    <a class="opt" href="#perfil">Perfil</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</div></div>
+
+<header class="wrap hero" id="top">
+ <div class="hgrid"><div>
+  <p class="kicker">Ilustración editorial · Infografía · Comunicación visual</p>
+  <h1>Ideas complejas, convertidas en imágenes claras.</h1>
+  <p class="lead">Soy <strong>Pablo Blasberg</strong>, comunicador visual. Hace más de 30 años que dibujo para medios: empecé en Clarín, fui Jefe de Infografía de la Agencia Nacional de Noticias Télam e ilustré para Forbes Argentina y Uruguay.</p>
+  <div class="cta">
+    <a class="btn solid" href="#trabajo">Ver trabajos</a>
+    <a class="btn" href="Pablo-Blasberg-CV.pdf" download>Descargar CV</a>
+  </div>
+ </div>
+ <figure class="hfig"><img src="img/hero.webp" alt="Ilustración Líderes positivos, Forbes Argentina"><figcaption>Líderes positivos · Forbes Argentina, 2023</figcaption></figure>
+ </div>
+  <div class="clients" aria-label="Medios">
+    <span>Publicado en</span><span>Clarín</span><span>La Nación</span><span>Télam</span><span>Forbes</span><span>El País</span><span>El Mundo</span><span>ABC</span><span>Macworld</span>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="trabajo" aria-labelledby="t-work">
+  <div class="sechead">
+    <h2 id="t-work">Trabajo</h2>
+    <div class="filters" role="group" aria-label="Filtrar trabajos" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap" id="publicaciones" aria-labelledby="t-pub">
+  <div class="sechead"><h2 id="t-pub">Publicaciones</h2></div>
+  <div class="pubs">
+    <div>
+      <p>Además de dibujar, escribo. Publiqué más de 300 artículos de divulgación sobre ilustración digital, diseño e infografía en revistas españolas como Personal Computer, Macworld y PCToday.</p>
+      <a class="btn" href="publicaciones/index.html">Leer los artículos</a>
+    </div>
+    <a class="fan" href="publicaciones/index.html" aria-label="Ver publicaciones">
+      <img src="publicaciones/img/cs3-1.webp" alt="Apertura de artículo en Macworld" loading="lazy">
+      <img src="publicaciones/img/retratospop-1.webp" alt="Apertura de artículo en Macworld" loading="lazy">
+      <img src="publicaciones/img/transparencias-1.webp" alt="Apertura de artículo en Macworld" loading="lazy">
+    </a>
+  </div>
+</section>
+
+<section class="wrap" id="perfil" aria-labelledby="t-about">
+  <div class="sechead"><h2 id="t-about">Perfil</h2></div>
+  <div class="about">
+    <div class="txt">
+      <p>Empecé a dibujar para diarios a los 19 años, en Clarín, después de ganar un segundo premio de ilustración. Pasé por La Nación y, durante los años en que viví en Madrid, colaboré con El País, El Mundo y ABC.</p>
+      <p>En Télam fui Jefe de Infografía, coordiné un equipo de 15 personas y dirigí el periódico juvenil "Reporte para Chicos". Trabajo con computadoras en ilustración y periodismo visual desde 1995, y sigo sumando herramientas: hoy también construyo productos digitales con inteligencia artificial.</p>
+      <p>Dirijo mi estudio de comunicación, <a href="https://www.expres.ar">www.expres.ar</a>. Como artista plástico, me dedico a la pintura abstracta: <a href="https://www.blasberg.art">www.blasberg.art</a>.</p>
+    </div>
+    <ul class="facts">
+      <li><b>30+</b><div>años en medios<small>Argentina, España, Europa y Estados Unidos</small></div></li>
+      <li><b>15</b><div>personas a cargo<small>como Jefe de Infografía en Télam</small></div></li>
+      <li><b>300+</b><div>artículos publicados<small>Personal Computer, Macworld, PCToday</small></div></li>
+      <li><b>1995</b><div>primer trabajo digital<small>Photoshop e Illustrator a nivel experto</small></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contacto" aria-labelledby="t-contact">
+  <div class="wrap">
+    <h2 id="t-contact">¿Conversamos?</h2>
+    <div class="rows">
+      <div><small>Email</small><a href="mailto:pablo@blasberg.com">pablo@blasberg.com</a></div>
+      <div><small>Teléfono y WhatsApp</small><a href="https://wa.me/5492324646373">+54 9 2324 646373</a></div>
+      <div><small>Instagram</small><a href="https://www.instagram.com/pabloblasberg">@pabloblasberg</a></div>
+      <div><small>Currículum</small><a href="Pablo-Blasberg-CV.pdf" download>Descargar PDF</a></div>
+    </div>
+    <div class="foot"><span>© Pablo Blasberg</span><span>Buenos Aires, Argentina</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imagen">
+  <div class="top">
+    <div class="ttl" id="lbt"></div>
+    <div class="ctl">
+      <button class="ib" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="ib" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="ib" id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="stage" id="stage"><img id="lbi" alt=""></div>
+  <div class="cnt" id="cnt"></div>
+</div>
+
+<script>
+const ITEMS=[{"s": "f49", "t": "Empresas que innovan", "c": "forbes", "cl": "Forbes Argentina", "y": "2022", "fw": 1400, "fh": 986}, {"s": "f50", "t": "Reskilling", "c": "forbes", "cl": "Forbes Argentina", "y": "2023", "fw": 1400, "fh": 986}, {"s": "f51", "t": "Líderes positivos", "c": "forbes", "cl": "Forbes Argentina", "y": "2023", "fw": 1400, "fh": 986}, {"s": "f52", "t": "Recursos humanos e IA", "c": "forbes", "cl": "Forbes Argentina", "y": "2023", "fw": 1400, "fh": 986}, {"s": "f53", "t": "Economía circular", "c": "forbes", "cl": "Forbes Argentina", "y": "2023", "fw": 1400, "fh": 986}, {"s": "f54", "t": "Especial innovación", "c": "forbes", "cl": "Forbes Argentina", "y": "2022", "fw": 1400, "fh": 986}, {"s": "f57", "t": "Jornada laboral reducida", "c": "forbes", "cl": "Forbes Argentina", "y": "2022", "fw": 1400, "fh": 986}, {"s": "f58", "t": "Seguros e inflación", "c": "forbes", "cl": "Forbes Argentina", "y": "2023", "fw": 1400, "fh": 990}, {"s": "pantallas", "t": "¿Qué sucede con los niños y las pantallas?", "c": "info", "cl": "Télam", "y": "2018", "fw": 1500, "fh": 2924}, {"s": "saocom", "t": "SAOCOM 1A, el satélite argentino", "c": "info", "cl": "Télam", "y": "2018", "fw": 1500, "fh": 3901}, {"s": "seguridad", "t": "Seguridad en eventos masivos", "c": "info", "cl": "Télam", "y": "2018", "fw": 1500, "fh": 2710}, {"s": "consumo", "t": "Consumo eficiente", "c": "info", "cl": "Télam", "y": "2018", "fw": 1500, "fh": 2324}, {"s": "insight", "t": "Misión InSight en Marte", "c": "info", "cl": "Télam", "y": "2018", "fw": 1500, "fh": 2968}, {"s": "microplasticos", "t": "Microplásticos contaminantes", "c": "info", "cl": "Télam", "y": "2018", "fw": 848, "fh": 3000}, {"s": "hanoi", "t": "Cumbre en Hanoi", "c": "info", "cl": "Télam", "y": "2019", "fw": 1500, "fh": 2960}, {"s": "deshielo", "t": "Deshielo en la Antártida", "c": "info", "cl": "Télam", "y": "2019", "fw": 1500, "fh": 2924}, {"s": "marmenor", "t": "Los 10 factores del Mar Menor", "c": "info", "cl": "Télam", "y": "2019", "fw": 1500, "fh": 2122}, {"s": "obesidad", "t": "Obesidad", "c": "info", "cl": "Télam", "y": "2019", "fw": 1500, "fh": 3000}, {"s": "compras", "t": "Compras en línea", "c": "info", "cl": "Télam", "y": "2019", "fw": 1500, "fh": 2923}, {"s": "accidente", "t": "Accidente aéreo en Kazajistán", "c": "info", "cl": "Télam", "y": "2019", "fw": 1500, "fh": 2923}, {"s": "hambre", "t": "Argentina contra el hambre", "c": "info", "cl": "Télam", "y": "2020", "fw": 1500, "fh": 2797}, {"s": "apnea", "t": "Apnea del sueño", "c": "info", "cl": "Télam", "y": "2020", "fw": 1500, "fh": 3281}, {"s": "e19", "t": "Turismo responsable", "c": "editorial", "cl": "Télam", "y": "2024", "fw": 1100, "fh": 619}, {"s": "e20", "t": "Día del rompecabezas", "c": "editorial", "cl": "Télam", "y": "2024", "fw": 1100, "fh": 619}, {"s": "e25", "t": "Dark Side of the Moon, 50 años", "c": "editorial", "cl": "Télam", "y": "2023", "fw": 1100, "fh": 619}, {"s": "e26", "t": "Mujeres en ciberseguridad", "c": "editorial", "cl": "Télam", "y": "2023", "fw": 1100, "fh": 619}, {"s": "e27", "t": "Filosofía", "c": "editorial", "cl": "Télam", "y": "2023", "fw": 1100, "fh": 619}, {"s": "e30", "t": "Adicción al móvil", "c": "editorial", "cl": "Télam", "y": "2022", "fw": 1100, "fh": 619}, {"s": "e31", "t": "Salud mental en pandemia", "c": "editorial", "cl": "Télam", "y": "2020", "fw": 1100, "fh": 874}, {"s": "e34", "t": "Apps de citas", "c": "editorial", "cl": "Télam", "y": "2022", "fw": 1100, "fh": 619}, {"s": "e36", "t": "Escritores inéditos", "c": "editorial", "cl": "Télam", "y": "2022", "fw": 1004, "fh": 565}, {"s": "c1", "t": "Santiago Feliu", "c": "caricatura", "cl": "Télam", "y": "2024", "fw": 1100, "fh": 619}, {"s": "c2", "t": "Julio Cortázar", "c": "caricatura", "cl": "Télam", "y": "2024", "fw": 1100, "fh": 619}, {"s": "c4", "t": "Piet Mondrian", "c": "caricatura", "cl": "Télam", "y": "2024", "fw": 1100, "fh": 619}, {"s": "c6", "t": "Orlando Goñi", "c": "caricatura", "cl": "Télam", "y": "2024", "fw": 1100, "fh": 619}, {"s": "c8", "t": "Juan Gelman", "c": "caricatura", "cl": "Télam", "y": "2024", "fw": 1100, "fh": 614}, {"s": "c10", "t": "Spinetta, Artaud 50 años", "c": "caricatura", "cl": "Télam", "y": "2023", "fw": 1100, "fh": 619}, {"s": "c12", "t": "Roberto Arlt", "c": "caricatura", "cl": "Télam", "y": "2023", "fw": 1100, "fh": 619}, {"s": "c13", "t": "Miles Davis", "c": "caricatura", "cl": "Télam", "y": "2022", "fw": 1100, "fh": 1104}, {"s": "c16", "t": "Charly García, historiador", "c": "caricatura", "cl": "Télam", "y": "2022", "fw": 1100, "fh": 917}, {"s": "c17", "t": "Jim Morrison", "c": "caricatura", "cl": "Télam", "y": "2023", "fw": 1100, "fh": 619}];
+const CATS=[["all","Todo"],["forbes","Forbes"],["info","Infografía"],["editorial","Ilustración editorial"],["caricatura","Caricatura"]];
+const grid=document.getElementById('grid'),fil=document.getElementById('filters');
+let cur='all',vis=[],idx=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+CATS.forEach(([k,l])=>{const n=k==='all'?ITEMS.length:ITEMS.filter(i=>i.c===k).length;
+  const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.setAttribute('aria-pressed',k===cur);
+  b.innerHTML=esc(l)+'<i>'+n+'</i>';b.onclick=()=>setF(k);fil.appendChild(b)});
+grid.innerHTML=ITEMS.map((i,n)=>`<button class="card" data-n="${n}" data-c="${i.c}" aria-label="${esc(i.t)}, ${esc(i.cl)} ${esc(i.y)}"><div class="thumb"><img src="img/t/${i.s}.webp" alt="" loading="${n<6?'eager':'lazy'}" width="960" height="640"></div><div class="cap"><b>${esc(i.t)}</b><span>${esc(i.cl)} · ${esc(i.y)}</span></div></button>`).join('');
+grid.querySelectorAll('img').forEach(im=>{if(im.complete)im.classList.add('ok');else im.onload=()=>im.classList.add('ok')});
+grid.onclick=e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.n)};
+function setF(k){cur=k;fil.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.c!==k))}
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),stage=document.getElementById('stage'),lbt=document.getElementById('lbt'),cnt=document.getElementById('cnt');
+let last=null;
+function openLb(n){vis=[...grid.querySelectorAll('.card:not(.hide)')].map(c=>+c.dataset.n);idx=Math.max(0,vis.indexOf(n));last=document.activeElement;show();lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('close').focus()}
+function show(){const i=ITEMS[vis[idx]];lbi.classList.remove('ok');lbi.onload=()=>lbi.classList.add('ok');
+  stage.classList.toggle('tall',i.fh/i.fw>1.3);stage.scrollTop=0;lbi.src='img/f/'+i.s+'.webp';lbi.alt=i.t;
+  lbt.innerHTML='<b>'+esc(i.t)+'</b><span>'+esc(i.cl)+' · '+esc(i.y)+'</span>';cnt.textContent=(idx+1)+' / '+vis.length;
+  const nx=ITEMS[vis[(idx+1)%vis.length]];new Image().src='img/f/'+nx.s+'.webp'}
+function step(d){idx=(idx+d+vis.length)%vis.length;show()}
+function closeLb(){lb.classList.remove('on');document.body.style.overflow='';lbi.src='';if(last)last.focus()}
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);document.getElementById('close').onclick=closeLb;
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let sx=null,sy=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);sx=null},{passive:true});
+stage.addEventListener('click',e=>{if(e.target===stage)closeLb()});
+</script>
+</body>
+</html>

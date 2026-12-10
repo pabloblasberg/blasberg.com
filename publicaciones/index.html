@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pablo Blasberg · Publicaciones</title>
+<meta name="claude:search" content="Página de portfolio con artículos periodísticos de divulgación sobre Photoshop y retoque digital publicados en Macworld España entre 2005 y 2007. Muestra las páginas de apertura en una grilla tipo archivo de revista; al tocar una se abre un lector para pasar las páginas del artículo completo. También llamada clips de prensa, muestras publicadas o portfolio editorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sober and editorial: a published body of work, shown with confidence
+   IDEA   a magazine archive: openers laid out like tear sheets pinned to a wall, each one opens into its full spread
+   PICTURE the six real openers themselves, large, in a strict grid
+   COLOUR white ground, black ink, signal red #e4002b, one grey; night #0e0e0e
+   TYPE   Archivo width 112 wt 800 for titles + Archivo text
+   LAYOUT strict left edge, thick top rule, numbers hanging left; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5d5d5d,#a3a3a3);--rule:light-dark(#dcdcdc,#2c2c2c);--red:light-dark(#e4002b,#ff4d6a);--panel:light-dark(#f3f3f3,#191919)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:10px solid var(--ink);padding:clamp(28px,4vw,56px) 0 28px}
+.kicker{font-weight:600;font-size:15px;color:var(--red);margin:0 0 10px}
+h1{font:800 clamp(36px,6vw,60px)/1.02 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.lead{max-width:66ch;margin:18px 0 0;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:15px;color:var(--mute)}
+.meta a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+</style>
+<header class="wrap">
+  <p class="kicker"><a href="../index.html" style="color:inherit;text-decoration:none">← Portfolio</a> &nbsp;·&nbsp; Publicaciones · Macworld España, 2005–2007</p>
+  <h1>Pablo Blasberg, autor de técnicas digitales</h1>
+  <p class="lead">Escribí más de 300 artículos periodísticos de divulgación sobre diseño, ilustración digital, infografía y retoque en revistas españolas como Personal Computer, Macworld y PCToday. Estas son seis muestras: cada una explica, paso a paso, una técnica de Photoshop para lectores profesionales y aficionados.</p>
+  <div class="meta">
+    <span>Comunicador visual y director de arte</span>
+    <a href="https://www.expres.ar">www.expres.ar</a>
+    <a href="https://www.blasberg.art">www.blasberg.art</a>
+    <a href="https://www.ikon-images.com/search?s=blasberg">Ilustración en Ikon Images</a>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);padding:8px 0 clamp(40px,6vw,80px)}
+.item{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:12px}
+.num{font:800 15px Archivo,sans-serif;font-stretch:112%;color:var(--red)}
+.open{all:unset;cursor:pointer;display:block;margin:10px 0 14px;position:relative}
+.open img{display:block;width:100%;aspect-ratio:910/1213;object-fit:cover;background:var(--panel);box-shadow:0 1px 0 var(--rule),0 14px 30px -18px rgba(0,0,0,.45);transition:transform .25s}
+.open:hover img{transform:translateY(-4px)}
+.open:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.badge{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 10px;border-radius:3px;white-space:nowrap}
+.item h2{font:800 22px/1.15 Archivo,sans-serif;font-stretch:112%;margin:0 0 4px}
+.date{font-size:14px;color:var(--mute);margin:0 0 6px}
+.item p.sum{margin:0;font-size:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+footer{border-top:2px solid var(--ink);padding:24px 0 48px;font-size:15px;color:var(--mute)}
+footer p{margin:0 0 4px}
+footer strong{color:var(--ink)}
+</style>
+<footer class="wrap">
+  <p><strong>Pablo Blasberg</strong></p>
+  <p>pablo@blasberg.com</p>
+  <p>+54 9 2324 646373</p>
+  <p><a href="https://www.expres.ar">www.expres.ar</a></p>
+  <p style="margin-top:14px">Páginas reproducidas de Macworld España como muestra de trabajo publicado.</p>
+</footer>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:color-mix(in srgb,#0b0b0b 96%,transparent);color:#f2f2f2}
+dialog::backdrop{background:#0b0b0b}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,12px);border-bottom:1px solid #2a2a2a}
+.bar h3{flex:1;margin:0;font:800 18px/1.2 Archivo,sans-serif;font-stretch:112%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.count{font-size:14px;color:#aaa;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{font:600 15px Archivo,sans-serif;min-width:44px;min-height:44px;border:1px solid #444;background:#1a1a1a;color:#f2f2f2;border-radius:4px;cursor:pointer;padding:0 12px}
+.btn:hover{border-color:#f2f2f2}.btn:focus-visible{outline:3px solid #ff4d6a;outline-offset:2px}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:calc(100dvh - 65px);scrollbar-width:thin}
+.page{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:14px}
+.page img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#fff}
+@media(max-width:600px){.bar h3{font-size:15px}.btn{padding:0 8px}}
+</style>
+<dialog id="reader" aria-label="Lector de artículos">
+  <div class="bar">
+    <h3 id="rTitle"></h3>
+    <span class="count" id="rCount"></span>
+    <button class="btn" id="prev" type="button" aria-label="Página anterior">‹</button>
+    <button class="btn" id="next" type="button" aria-label="Página siguiente">›</button>
+    <button class="btn" id="close" type="button">Cerrar</button>
+  </div>
+  <div class="pages" id="pages"></div>
+</dialog>
+
+<script>
+{
+const ARTS=[
+  {id:"cs3",pages:5,title:"Adobe Photoshop CS3 (beta)",date:"Macworld España · 2007",sum:"La primera versión beta pública de Photoshop: qué trae, cómo instalarla y qué cambia para el trabajo diario."},
+  {id:"puntofuga",pages:4,title:"Punto de fuga",date:"Macworld España · 2005",sum:"La función estrella de Photoshop CS2: clonar, dibujar y pegar respetando la perspectiva de la foto."},
+  {id:"maquillaje",pages:3,title:"Maquillaje extremo",date:"Macworld España · septiembre de 2007",sum:"Las herramientas de retoque que se usan en revistas y publicidad, explicadas paso a paso."},
+  {id:"envejecimiento",pages:3,title:"Envejecimiento digital",date:"Macworld España · octubre de 2007",sum:"El camino inverso al retoque habitual: técnicas para envejecer un retrato de forma creíble."},
+  {id:"retratospop",pages:3,title:"Retratos Pop",date:"Macworld España · noviembre de 2007",sum:"Cómo transformar cualquier fotografía en un retrato con el lenguaje visual del Pop Art."},
+  {id:"transparencias",pages:5,title:"Transparencias realistas",date:"Macworld España · diciembre de 2007",sum:"Humo, reflejos en el agua y gotas de rocío con capas, modos de fusión y filtros."}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("grid").innerHTML=ARTS.map((a,i)=>`<article class="item">
+  <span class="num">${String(i+1).padStart(2,"0")}</span>
+  <button class="open" type="button" data-i="${i}" aria-label="Leer ${esc(a.title)}, ${a.pages} páginas">
+    <img src="img/${a.id}-1.webp" alt="Página de apertura de ${esc(a.title)}" loading="${i<3?"eager":"lazy"}" width="910" height="1213">
+    <span class="badge">Leer · ${a.pages} págs.</span>
+  </button>
+  <h2>${esc(a.title)}</h2>
+  <p class="date">${esc(a.date)}</p>
+  <p class="sum">${esc(a.sum)}</p>
+</article>`).join("");
+
+const dlg=$("reader"),pages=$("pages");
+let cur=null,idx=0;
+function count(){$("rCount").textContent=`${idx+1} / ${cur.pages}`}
+function go(n){if(!cur)return;idx=Math.max(0,Math.min(cur.pages-1,n));pages.children[idx]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});count()}
+function openArt(i){
+  cur=ARTS[i];idx=0;$("rTitle").textContent=cur.title;
+  pages.innerHTML=Array.from({length:cur.pages},(_,k)=>`<div class="page"><img src="img/${cur.id}-${k+1}.webp" alt="${esc(cur.title)}, página ${k+1}" loading="${k<2?"eager":"lazy"}"></div>`).join("");
+  pages.scrollLeft=0;count();dlg.showModal();$("next").focus();
+}
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".open");if(b)openArt(+b.dataset.i)});
+$("prev").onclick=()=>go(idx-1);$("next").onclick=()=>go(idx+1);$("close").onclick=()=>dlg.close();
+pages.addEventListener("scroll",()=>{if(!cur)return;const n=Math.round(pages.scrollLeft/pages.clientWidth);if(n!==idx){idx=n;count()}},{passive:true});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(idx+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(idx-1)}});
+dlg.addEventListener("close",()=>{cur=null;pages.innerHTML=""});
+}
+</script>
+</body>
+</html>
