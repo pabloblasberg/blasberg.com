@@ -212,8 +212,8 @@ h2{font:800 clamp(28px,3.6vw,42px)/1 Archivo,system-ui,sans-serif;font-stretch:1
   <div class="wrap">
     <h2 id="t-contact">¿Conversamos?</h2>
     <div class="rows">
-      <div><small>Email</small><a href="mailto:pablo@blasberg.com">pablo@blasberg.com</a></div>
-      <div><small>Teléfono y WhatsApp</small><a href="https://wa.me/5492324646373">+54 9 2324 646373</a></div>
+      <div><small>Email</small><a href="#contacto" data-m="blasberg.com|pablo">Escribirme</a></div>
+      <div><small>WhatsApp</small><a href="#contacto" data-w="373|646|324|92|54">Enviar mensaje</a></div>
       <div><small>Instagram</small><a href="https://www.instagram.com/pabloblasberg">@pabloblasberg</a></div>
       <div><small>Currículum</small><a href="Pablo-Blasberg-CV.pdf" download>Descargar PDF</a></div>
     </div>
@@ -263,6 +263,10 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;i
 let sx=null,sy=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);sx=null},{passive:true});
 stage.addEventListener('click',e=>{if(e.target===stage)closeLb()});
+
+/* contact details are put together only on click, so they never appear in the page or its source */
+document.querySelectorAll('[data-m],[data-w]').forEach(a=>a.onclick=e=>{e.preventDefault();const p=(a.dataset.m||a.dataset.w).split('|').reverse();
+  if(a.dataset.m){a.textContent=p.join('@');location.href='mail'+'to:'+p.join('@')}else window.open('https://wa.me/'+p.join(''),'_blank','noopener')});
 </script>
 </body>
 </html>

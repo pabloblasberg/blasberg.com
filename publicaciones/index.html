@@ -83,8 +83,8 @@ footer strong{color:var(--ink)}
 </style>
 <footer class="wrap">
   <p><strong>Pablo Blasberg</strong></p>
-  <p>pablo@blasberg.com</p>
-  <p>+54 9 2324 646373</p>
+  <p><a href="#" data-m="blasberg.com|pablo">Escribirme un mail</a></p>
+  <p><a href="#" data-w="373|646|324|92|54">Enviar un WhatsApp</a></p>
   <p><a href="https://www.expres.ar">www.expres.ar</a></p>
   <p style="margin-top:14px">Páginas reproducidas de Macworld España como muestra de trabajo publicado.</p>
 </footer>
@@ -151,6 +151,10 @@ pages.addEventListener("scroll",()=>{if(!cur)return;const n=Math.round(pages.scr
 dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(idx+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(idx-1)}});
 dlg.addEventListener("close",()=>{cur=null;pages.innerHTML=""});
 }
+
+/* contact details are put together only on click, so they never appear in the page or its source */
+document.querySelectorAll('[data-m],[data-w]').forEach(a=>a.onclick=e=>{e.preventDefault();const p=(a.dataset.m||a.dataset.w).split('|').reverse();
+  if(a.dataset.m){a.textContent=p.join('@');location.href='mail'+'to:'+p.join('@')}else window.open('https://wa.me/'+p.join(''),'_blank','noopener')});
 </script>
 </body>
 </html>
