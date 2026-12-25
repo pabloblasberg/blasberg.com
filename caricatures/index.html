@@ -43,8 +43,9 @@ img{display:block;max-width:100%}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(36px,6vw,84px) 0 clamp(28px,4vw,56px)}
 @media (max-width:900px){.hero{grid-template-columns:1fr}}
 .kicker{margin:0 0 14px;font-weight:600;font-size:15px;color:var(--red);letter-spacing:.02em;text-transform:uppercase}
-h1{margin:0;font:800 clamp(56px,10vw,132px)/.88 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.035em}
-h1 em{display:block;font-style:normal;color:var(--red);font-size:.46em;letter-spacing:-.01em;margin-top:.28em;font-stretch:112%}
+h1{margin:0;font:800 clamp(48px,7.4vw,112px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.035em}
+.hero>div:first-child{position:relative;z-index:2}
+h1 em{display:block;font-style:normal;color:var(--red);font-size:.56em;letter-spacing:-.01em;margin-top:.28em;font-stretch:112%}
 .lead{max-width:46ch;margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);color:#3a3732}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border:2px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
